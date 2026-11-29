@@ -32,3 +32,6 @@ web_modules/
 
 # Panda
 styled-system
+
+# Storybook build output
+storybook-static
