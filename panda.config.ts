@@ -88,9 +88,13 @@ export default defineConfig({
             value:
               '"Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif',
           },
+          // Monospace readout text (select window, program codes).
           lcd: {
-            value:
-              '"DSEG7 Classic", "Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
+            value: '"Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
+          },
+          // Real 7-segment digits for the red LCD (loaded in src/ui/panda.css).
+          segment: {
+            value: '"DSEG7 Classic", ui-monospace, monospace',
           },
         },
         radii: {

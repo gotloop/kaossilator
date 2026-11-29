@@ -1,6 +1,6 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { css, cva, cx } from "../../../../styled-system/css";
-import { lcdGlass, lcdLit } from "../lcd-display/lcd-display.component";
+import { lcdGlass } from "../lcd-display/lcd-display.component";
 import { formatNumber, normalize, parseNumber } from "./number-input.utils";
 
 // Stacks the unlit "888" under the real input. The ghost is an inert input
@@ -67,6 +67,18 @@ const input = cva({
       ghost: { position: "absolute", inset: "0", color: "lcd.off", pointerEvents: "none" },
     },
   },
+  compoundVariants: [
+    {
+      tone: "lcd",
+      layer: "lit",
+      // Inputs clip their text (and its text-shadow) to the content box, so
+      // the LCD glow is a drop-shadow filter, applied after the clipping.
+      css: {
+        color: "lcd.on",
+        filter: "drop-shadow(0 0 3px rgba(255,59,31,.65))",
+      },
+    },
+  ],
   defaultVariants: { tone: "lcd", layer: "lit" },
 });
 
@@ -220,9 +232,8 @@ export const NumberInput: React.FC<NumberInputProps> = ({
 
   const text = draft ?? formatNumber(value, step);
   const isLcd = tone === "lcd";
-  const width = isLcd
-    ? `calc(${digits}ch + ${digits * 0.12}em)`
-    : `${digits + 0.5}ch`;
+  // DSEG digits are all 1ch wide (and "." is zero-width).
+  const width = isLcd ? `${digits}ch` : `${digits + 0.5}ch`;
 
   return (
     <span
@@ -239,7 +250,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
             inert
             readOnly
             tabIndex={-1}
-            value={"8".repeat(digits)}
+            value={"8.".repeat(digits)}
             style={{ width }}
             className={input({ tone, layer: "ghost" })}
           />
@@ -259,7 +270,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
           disabled={disabled}
           value={text}
           style={{ width }}
-          className={cx(input({ tone }), isLcd && lcdLit)}
+          className={input({ tone })}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={(e) => {
             commitDraft();

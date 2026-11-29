@@ -12,9 +12,11 @@ export const lcdGlass = cva({
     borderRadius: "4px",
     bg: "lcd.glass",
     boxShadow: "wellDark",
-    fontFamily: "lcd",
+    fontFamily: "segment",
     fontStyle: "italic",
-    letterSpacing: "0.12em",
+    // DSEG has its own gaps between digits; extra spacing would also be
+    // added after the zero-width "." and break the alignment.
+    letterSpacing: "0",
     lineHeight: "1",
     whiteSpace: "pre",
     fontVariantNumeric: "tabular-nums",
@@ -65,12 +67,13 @@ export const LcdDisplay: React.FC<LcdDisplayProps> = ({
   className,
   label,
 }) => {
-  // Pad to the number of digit cells ("." doesn't count as a digit), then
-  // build the unlit layer from the same string so both line up in the
-  // monospace font: every character becomes an "8", dots stay dots.
-  const dots = value.length - value.replace(/\./g, "").length;
-  const text = value.padStart(Math.max(digits, value.length - dots) + dots, " ");
-  const unlit = text.replace(/[^.]/g, "8");
+  // DSEG7: "." is zero-width (lights the previous digit's decimal point), so
+  // only the other characters take a digit cell. Pad with "!" (a blank digit;
+  // a space is narrower). The unlit layer shows every segment of every cell,
+  // decimal points included: "8." per cell.
+  const cells = Math.max(digits, value.replace(/\./g, "").length);
+  const text = "!".repeat(cells - value.replace(/\./g, "").length) + value;
+  const unlit = "8.".repeat(cells);
   return (
     <span
       className={cx(lcdGlass({ size }), className)}

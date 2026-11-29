@@ -1,1 +1,22 @@
 @layer reset, base, tokens, recipes, utilities;
+
+/*
+ * DSEG7 Classic by keshikan, SIL Open Font License 1.1 (fonts/dseg/DSEG-LICENSE.txt).
+ * A real 7-segment font: "." has zero width (it lights the previous digit's
+ * decimal point), "!" is a blank digit, "8" lights every segment.
+ */
+@font-face {
+  font-family: "DSEG7 Classic";
+  src: url("./fonts/dseg/DSEG7Classic-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DSEG7 Classic";
+  src: url("./fonts/dseg/DSEG7Classic-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}

@@ -62,6 +62,7 @@ Jotai 3 dropped its Babel plugins, so atoms have no automatic debug labels in `j
 The new UI layer, styled with **Panda CSS 2** and documented in **Storybook**. It follows the plan in `doc/wireframes/` (`components.md` lists the atoms and molecules). Look: skeuomorphic 1960s Braun audio, with aluminium greys, black faceplates and plastic keys that travel when pressed. The accents are the yellow and cyan of the gate arp card plus a Braun orange.
 
 - Design tokens live in `panda.config.ts` (`aluminium.*`, `cardYellow.*`, `cardCyan.*`, `braunOrange.*`, `lcd.*`, shadows like `keyRaised` / `keyLatched` / `well`, plus semantic `fg`, `surface.*`, `accent.*`, `led.*`). Use token names from `styled-system/types/tokens.d.ts`; don't invent them.
+- The red LCD uses the real 7-segment font **DSEG7 Classic** (token `fonts.segment`, OFL 1.1, files and license in `src/ui/fonts/dseg/`, `@font-face` in `src/ui/panda.css`). In DSEG `.` has zero width, `!` is a blank digit (a space is narrower) and `8` lights every segment. Don't add letter-spacing. `fonts.lcd` is a plain monospace for the other readouts.
 - The shared key look is in `src/ui/atoms/shared/key.styles.ts` (`css.raw` objects reused by Button, ToggleButton, SegmentedControl, Tabs).
 - Each atom is `name/name.component.tsx` + `name.stories.tsx`, styled with `cva`/`css` in the same file (no CSS file). Import Panda helpers relatively from `styled-system/css`.
 - Panda only emits CSS for values it can read at build time: variants must be literal, and runtime numbers (progress width, dial size) go in `style`.
