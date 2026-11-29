@@ -16,7 +16,6 @@ const fill = cva({
     insetBlock: "2px",
     left: "2px",
     borderRadius: "3px",
-    transition: "width 80ms linear",
   },
   variants: {
     color: {
