@@ -101,6 +101,9 @@ export const keyOrange = css.raw({
 export const well = css.raw({
   display: "inline-flex",
   padding: "1",
+  // The keys' raised lip (the solid 2px of the keyRaised shadow) is drawn
+  // below their box: add it to the bottom so the gap looks the same as the top.
+  pb: "calc({spacing.1} + 2px)",
   gap: "1",
   bg: "surface.well",
   borderRadius: "8px",
