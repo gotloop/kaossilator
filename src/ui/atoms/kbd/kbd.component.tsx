@@ -8,6 +8,11 @@ const kbd = css({
   minWidth: "5",
   height: "5",
   px: "1",
+  // Centered on the surrounding text instead of sitting on its baseline.
+  verticalAlign: "middle",
+  // The text box keeps room for descenders, so capitals look ~1px high:
+  // nudge the label down onto the key's visual center.
+  pt: "2px",
   borderRadius: "3px",
   fontFamily: "body",
   fontSize: "10px",
