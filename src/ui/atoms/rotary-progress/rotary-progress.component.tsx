@@ -17,7 +17,7 @@ const root = css({
 const svg = css({ position: "absolute", inset: "0", transform: "rotate(-90deg)" });
 
 const progress = cva({
-  base: { fill: "none", strokeLinecap: "butt", transition: "stroke-dashoffset 80ms linear" },
+  base: { fill: "none", strokeLinecap: "butt" },
   variants: {
     color: {
       yellow: { stroke: "accent.yellow" },
