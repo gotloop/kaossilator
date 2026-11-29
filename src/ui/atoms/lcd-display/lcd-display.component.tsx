@@ -1,7 +1,8 @@
 import React from "react";
 import { cva, cx, css } from "../../../../styled-system/css";
 
-const glass = cva({
+/** The LCD window. Exported for NumberInput, which types into the same glass. */
+export const lcdGlass = cva({
   base: {
     position: "relative",
     display: "inline-flex",
@@ -38,8 +39,8 @@ const glass = cva({
 });
 
 // Unlit segments behind the text, like a real 7-segment display.
-const ghost = css({ position: "absolute", right: "2.5", color: "lcd.off", userSelect: "none" });
-const lit = css({
+export const lcdGhost = css({ position: "absolute", right: "2.5", color: "lcd.off", userSelect: "none" });
+export const lcdLit = css({
   position: "relative",
   color: "lcd.on",
   textShadow: "0 0 6px rgba(255,59,31,.7), 0 0 1px rgba(255,59,31,.9)",
@@ -72,14 +73,14 @@ export const LcdDisplay: React.FC<LcdDisplayProps> = ({
   const unlit = text.replace(/[^.]/g, "8");
   return (
     <span
-      className={cx(glass({ size }), className)}
+      className={cx(lcdGlass({ size }), className)}
       role="img"
       aria-label={label ?? value}
     >
-      <span className={ghost} aria-hidden>
+      <span className={lcdGhost} aria-hidden>
         {unlit}
       </span>
-      <span className={lit} aria-hidden>
+      <span className={lcdLit} aria-hidden>
         {text}
       </span>
     </span>

@@ -39,7 +39,7 @@ These are canvas-based, interactive surfaces with their own drawing and pointer 
 | **Kbd**              | Keyboard shortcut hint (`R`, `T`, `Space`)                             | Hints, tooltips                                   | — |
 | **Tooltip**          | Shown on hover/focus                                                 | Icon buttons, truncated names                     | `tooltip` |
 | **Divider**          | Horizontal / vertical                                                | Panels, menus                                     | `separator` |
-| **Surface**          | `panel` (grey box), `card`, `sheet` (rounded top + drag handle), `popover` | All containers                                    | — |
+| **Surface**          | `panel` (grey box), `card`, `sheet` (rounded top + drag handle), `popover`. Implemented as the `Panel` atom (`tone`) | All containers                                    | — |
 | **MenuItem**         | Icon + label; hover/focus; disabled; `danger`                         | Selection context menu                            | `menuitem` |
 
 ## Molecules

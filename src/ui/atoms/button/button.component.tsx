@@ -19,6 +19,8 @@ export const buttonStyle = cva({
       rect: {},
       // Round keys like the Braun T1000 side buttons / mobile transport.
       round: { borderRadius: "full", px: "0", aspectRatio: "1" },
+      // Square key for icon-only buttons.
+      square: { px: "0", aspectRatio: "1" },
     },
   },
   defaultVariants: { tone: "light", size: "md", shape: "rect" },
@@ -30,7 +32,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: ButtonTone;
   size?: ButtonSize;
-  shape?: "rect" | "round";
+  shape?: "rect" | "round" | "square";
 }
 
 /** A plastic key that visibly travels down when pressed. */

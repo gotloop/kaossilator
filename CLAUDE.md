@@ -65,6 +65,7 @@ The new UI layer, styled with **Panda CSS 2** and documented in **Storybook**. I
 - The shared key look is in `src/ui/atoms/shared/key.styles.ts` (`css.raw` objects reused by Button, ToggleButton, SegmentedControl, Tabs).
 - Each atom is `name/name.component.tsx` + `name.stories.tsx`, styled with `cva`/`css` in the same file (no CSS file). Import Panda helpers relatively from `styled-system/css`.
 - Panda only emits CSS for values it can read at build time: variants must be literal, and runtime numbers (progress width, dial size) go in `style`.
+- Don't override a recipe's property by adding another class with `cx(recipe(), css({...}))`: both are atomic classes and which one wins isn't guaranteed. Put the alternative in a variant of the same `cva` (e.g. Button's `shape: "square"`, NumberInput's `layer`).
 - Atoms are presentational (`value` + `on…Change`). Wiring them to Jotai belongs in molecules/organisms.
 - `src/ui/panda.css` (the `@layer` declaration, includes Panda's preflight reset) is currently imported only by `.storybook/preview.tsx`. The running app doesn't use the atoms yet.
 

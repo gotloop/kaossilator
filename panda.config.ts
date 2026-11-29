@@ -64,6 +64,18 @@ export default defineConfig({
             500: { value: "#ff5a1f" },
             600: { value: "#e04310" },
           },
+          // One colour per recorded layer (swatches, timeline, pad trails).
+          // Slightly saturated, in the spirit of the card and Braun accents.
+          layer: {
+            yellow: { value: "#ffcf3e" },
+            cyan: { value: "#6ebee3" },
+            orange: { value: "#ff5a1f" },
+            green: { value: "#5cbf72" },
+            red: { value: "#e23b2e" },
+            violet: { value: "#9b80d4" },
+            blue: { value: "#3c6fc6" },
+            grey: { value: "#8b8b87" },
+          },
           // Red 7-segment LCD.
           lcd: {
             on: { value: "#ff3b1f" },

@@ -3,9 +3,12 @@ import { useState } from "react";
 import { css } from "../../../../styled-system/css";
 import { Button } from "../button/button.component";
 import { HoldButton } from "../hold-button/hold-button.component";
+import { Icon } from "../icon/icon.component";
+import { IconButton } from "../icon-button/icon-button.component";
 import { Label } from "../label/label.component";
 import { LcdDisplay } from "../lcd-display/lcd-display.component";
 import { ListItem } from "../list-item/list-item.component";
+import { NumberInput } from "../number-input/number-input.component";
 import { Panel } from "../panel/panel.component";
 import { RotaryProgress } from "../rotary-progress/rotary-progress.component";
 import { SegmentedControl } from "../segmented-control/segmented-control.component";
@@ -68,9 +71,9 @@ export const Faceplate: Story = {
           <div className={section}>
             <Label as="span">Tempo</Label>
             <div className={row}>
-              <Button aria-label="Slower" onClick={() => setBpm((b) => b - 1)}>−</Button>
-              <LcdDisplay value={String(bpm)} digits={3} label={`${bpm} BPM`} />
-              <Button aria-label="Faster" onClick={() => setBpm((b) => b + 1)}>+</Button>
+              <IconButton icon="minus" label="Slower" onClick={() => setBpm((b) => Math.max(20, b - 1))} />
+              <NumberInput label="Tempo" value={bpm} onValueChange={setBpm} min={20} max={300} valueText={`${bpm} BPM`} />
+              <IconButton icon="plus" label="Faster" onClick={() => setBpm((b) => Math.min(300, b + 1))} />
               <Button tone="dark" size="lg" className={css({ flex: "1" })}>TAP</Button>
             </div>
           </div>
@@ -98,9 +101,9 @@ export const Faceplate: Story = {
             </div>
           </div>
           <div className={row}>
-            <Button>✓ Keep</Button>
-            <Button>↶ Discard</Button>
-            <Button tone="orange">Clear all</Button>
+            <Button><Icon name="check" /> Keep</Button>
+            <Button><Icon name="undo" /> Discard</Button>
+            <Button tone="orange"><Icon name="trash" /> Clear all</Button>
           </div>
         </Panel>
       </div>
