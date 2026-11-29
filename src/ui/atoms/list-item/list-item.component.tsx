@@ -38,6 +38,8 @@ const item = cva({
         borderBottomColor: "aluminium.800",
         _hover: { bg: "aluminium.800" },
         _selected: { bg: "accent.yellow", color: "aluminium.950", fontWeight: "700" },
+        // Hover wins over the yellow, so the dark text must flip back to light.
+        "&:hover[aria-selected=true]": { color: "fg.onDark" },
       },
     },
   },
@@ -54,7 +56,13 @@ const code = cva({
   variants: {
     tone: {
       light: { color: "fg.muted" },
-      dark: { color: "lcd.on" },
+      dark: {
+        color: "lcd.on",
+        // Red on yellow is unreadable: dark print on the selected row,
+        // back to red when hovering turns the row dark again.
+        "[aria-selected=true] > &": { color: "aluminium.800" },
+        "[aria-selected=true]:hover > &": { color: "lcd.on" },
+      },
     },
   },
   defaultVariants: { tone: "light" },
