@@ -6,12 +6,6 @@ import { formatNumber, normalize, parseNumber } from "./number-input.utils";
 // Stacks the unlit "888" under the real input. The ghost is an inert input
 // too, so the browser lays out both texts identically and the segments line up.
 const stack = css({ position: "relative", display: "inline-flex" });
-const ghostInput = css({
-  position: "absolute",
-  inset: "0",
-  color: "lcd.off",
-  pointerEvents: "none",
-});
 
 const focusRing = css({
   "&:has(input:focus-visible)": {
