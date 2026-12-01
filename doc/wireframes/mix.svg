@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <style>
+      .panel{fill:#fafafa;stroke:#bbb}
+      .box{fill:#fff;stroke:#999}
+      .on{fill:#333;stroke:#333}
+      .lbl{fill:#777;font-size:11px;letter-spacing:.06em}
+      .t{fill:#222}
+      .w{fill:#fff}
+      .note{fill:#c0392b;font-size:12px;font-style:italic}
+      .grid line{stroke:#f0f0f0}
+    </style>
+  </defs>
+  <!-- Mix route (/mix): same header and loop strip as the Play route; the middle shows every layer with its volume and timeline. -->
+  <rect width="1280" height="800" fill="#fff"/>
+
+  <!-- HEADER (same as Play) -->
+  <rect x="0" y="0" width="1280" height="56" fill="#222"/>
+  <text x="20" y="35" class="w" font-size="20" font-weight="bold" letter-spacing=".08em">KAOSSILATOR</text>
+  <rect x="200" y="14" width="140" height="28" rx="4" fill="none" stroke="#666"/>
+  <rect x="270" y="14" width="70" height="28" rx="4" fill="#eee"/>
+  <text x="235" y="33" text-anchor="middle" fill="#ccc">Play</text>
+  <text x="305" y="33" text-anchor="middle" class="t" font-weight="bold">Mix</text>
+  <rect x="470" y="12" width="96" height="32" fill="#111" stroke="#555"/>
+  <text x="518" y="35" text-anchor="middle" fill="#ff5a3c" font-family="monospace" font-size="20">L.00</text>
+  <text x="580" y="33" class="w" font-size="15">Ambient Lead</text>
+  <text x="986" y="32" fill="#aaa" font-size="11" letter-spacing=".06em">MASTER</text>
+  <rect x="1040" y="16" width="26" height="24" rx="3" fill="none" stroke="#666"/>
+  <text x="1053" y="33" text-anchor="middle" class="w" font-size="12">🔊</text>
+  <line x1="1078" y1="24" x2="1198" y2="24" stroke="#555" stroke-width="4"/>
+  <line x1="1078" y1="24" x2="1170" y2="24" stroke="#ccc" stroke-width="4"/>
+  <circle cx="1170" cy="24" r="7" fill="#fff"/>
+  <rect x="1078" y="36" width="70" height="5" fill="#27ae60"/><rect x="1150" y="36" width="24" height="5" fill="#f1c40f"/><rect x="1176" y="36" width="22" height="5" fill="#444"/>
+  <text x="1210" y="33" class="w" font-size="12">-3 dB</text>
+
+  <!-- BODY -->
+  <rect x="16" y="72" width="1248" height="592" class="panel"/>
+  <text x="32" y="98" class="lbl">LAYERS · 5</text>
+  <rect x="1046" y="82" width="96" height="24" rx="4" class="box"/><text x="1094" y="99" text-anchor="middle" font-size="12">🗑 Clear all</text>
+  <rect x="1150" y="82" width="98" height="24" rx="4" class="box"/><text x="1199" y="99" text-anchor="middle" font-size="12">← Back to pad</text>
+
+  <!-- shared ruler + playhead -->
+  <g transform="translate(400,114)">
+    <rect width="848" height="18" fill="#eee"/>
+    <g fill="#777" font-size="11">
+      <text x="4" y="13">1</text><text x="110" y="13">2</text><text x="216" y="13">3</text><text x="322" y="13">4</text>
+      <text x="428" y="13">5</text><text x="534" y="13">6</text><text x="640" y="13">7</text><text x="746" y="13">8</text>
+    </g>
+  </g>
+
+  <!-- rows: scroll area from y=136 to 656 -->
+  <g font-size="12">
+    <!-- Layer 5: recording -->
+    <rect x="32" y="140" width="1216" height="96" fill="#fdf2e9" stroke="#e67e22" stroke-dasharray="5 3"/>
+    <rect x="40" y="150" width="10" height="76" fill="#e67e22"/>
+    <text x="62" y="166" font-weight="bold" font-size="14">Layer 5</text>
+    <text x="62" y="182" class="lbl">c.50 · ION · C4 · ARP OFF</text>
+    <rect x="226" y="153" width="74" height="18" rx="3" fill="#e67e22"/><text x="263" y="166" text-anchor="middle" class="w" font-size="11" font-weight="bold">UNSAVED</text>
+    <rect x="62" y="196" width="28" height="24" class="box"/><text x="76" y="213" text-anchor="middle">M</text>
+    <rect x="94" y="196" width="28" height="24" class="box"/><text x="108" y="213" text-anchor="middle">S</text>
+    <line x1="134" y1="208" x2="294" y2="208" stroke="#bbb" stroke-width="4"/><circle cx="260" cy="208" r="8" fill="#333"/>
+    <text x="304" y="212" font-size="11">0 dB</text>
+    <rect x="352" y="196" width="32" height="24" class="box"/><text x="368" y="213" text-anchor="middle">✎</text>
+    <rect x="400" y="148" width="848" height="80" fill="#fff" stroke="#ddd"/>
+    <path d="M420 200 H480 V184 H560 M630 176 H710 V192 H770 M830 168 H900 V180 H928" fill="none" stroke="#e67e22" stroke-width="4"/>
+
+    <!-- Layer 4 -->
+    <rect x="32" y="244" width="1216" height="96" fill="#fff" stroke="#ccc"/>
+    <rect x="40" y="254" width="10" height="76" fill="#9b59b6"/>
+    <text x="62" y="270" font-weight="bold" font-size="14">Layer 4</text>
+    <text x="62" y="286" class="lbl">d.12 DRUM KIT · ARP OFF</text>
+    <rect x="62" y="300" width="28" height="24" class="box"/><text x="76" y="317" text-anchor="middle">M</text>
+    <rect x="94" y="300" width="28" height="24" class="box"/><text x="108" y="317" text-anchor="middle">S</text>
+    <line x1="134" y1="312" x2="294" y2="312" stroke="#bbb" stroke-width="4"/><circle cx="220" cy="312" r="8" fill="#333"/>
+    <text x="304" y="316" font-size="11">-6 dB</text>
+    <rect x="352" y="300" width="32" height="24" class="box"/><text x="368" y="317" text-anchor="middle">✎</text>
+    <rect x="400" y="252" width="848" height="80" fill="#fff" stroke="#ddd"/>
+    <g fill="#9b59b6"><rect x="410" y="300" width="10" height="16"/><rect x="516" y="276" width="10" height="16"/><rect x="622" y="300" width="10" height="16"/><rect x="728" y="276" width="10" height="16"/><rect x="834" y="300" width="10" height="16"/><rect x="940" y="276" width="10" height="16"/><rect x="1046" y="300" width="10" height="16"/><rect x="1152" y="276" width="10" height="16"/></g>
+
+    <!-- Layer 3: a range is selected, with its menu -->
+    <rect x="32" y="348" width="1216" height="96" fill="#fff" stroke="#333"/>
+    <rect x="40" y="358" width="10" height="76" fill="#27ae60"/>
+    <text x="62" y="374" font-weight="bold" font-size="14">Layer 3</text>
+    <text x="62" y="390" class="lbl">L.00 AMBIENT LEAD · ARP G.28</text>
+    <rect x="62" y="404" width="28" height="24" class="box"/><text x="76" y="421" text-anchor="middle">M</text>
+    <rect x="94" y="404" width="28" height="24" class="box"/><text x="108" y="421" text-anchor="middle">S</text>
+    <line x1="134" y1="416" x2="294" y2="416" stroke="#bbb" stroke-width="4"/><circle cx="270" cy="416" r="8" fill="#333"/>
+    <text x="304" y="420" font-size="11">+1 dB</text>
+    <rect x="352" y="404" width="32" height="24" class="box"/><text x="368" y="421" text-anchor="middle">✎</text>
+    <rect x="400" y="356" width="848" height="80" fill="#fff" stroke="#ddd"/>
+    <rect x="620" y="356" width="160" height="80" fill="#c0392b" opacity=".08"/>
+    <line x1="620" y1="356" x2="620" y2="436" stroke="#c0392b" stroke-dasharray="3 3"/><line x1="780" y1="356" x2="780" y2="436" stroke="#c0392b" stroke-dasharray="3 3"/>
+    <g fill="#27ae60"><rect x="420" y="400" width="36" height="6"/><rect x="470" y="400" width="36" height="6"/><rect x="540" y="388" width="36" height="6"/><rect x="590" y="388" width="36" height="6"/><rect x="660" y="410" width="36" height="6"/><rect x="710" y="410" width="36" height="6"/><rect x="860" y="380" width="36" height="6"/><rect x="910" y="380" width="36" height="6"/></g>
+
+    <!-- Layer 2: muted -->
+    <rect x="32" y="452" width="1216" height="96" fill="#fff" stroke="#ccc"/>
+    <rect x="40" y="462" width="10" height="76" fill="#f1c40f"/>
+    <text x="62" y="478" font-weight="bold" font-size="14">Layer 2</text>
+    <text x="62" y="494" class="lbl">a.07 STRINGS · ARP OFF</text>
+    <rect x="62" y="508" width="28" height="24" class="on"/><text x="76" y="525" text-anchor="middle" class="w">M</text>
+    <rect x="94" y="508" width="28" height="24" class="box"/><text x="108" y="525" text-anchor="middle">S</text>
+    <line x1="134" y1="520" x2="294" y2="520" stroke="#bbb" stroke-width="4"/><circle cx="240" cy="520" r="8" fill="#333"/>
+    <text x="304" y="524" font-size="11">-3 dB</text>
+    <rect x="352" y="508" width="32" height="24" class="box"/><text x="368" y="525" text-anchor="middle">✎</text>
+    <rect x="400" y="460" width="848" height="80" fill="#fff" stroke="#ddd"/>
+    <path d="M990 520 C1040 510 1080 480 1140 488 S1200 500 1240 496" fill="none" stroke="#f1c40f" stroke-width="5" opacity=".35"/>
+
+    <!-- Layer 1 -->
+    <rect x="32" y="556" width="1216" height="96" fill="#fff" stroke="#ccc"/>
+    <rect x="40" y="566" width="10" height="76" fill="#2e86de"/>
+    <text x="62" y="582" font-weight="bold" font-size="14">Layer 1</text>
+    <text x="62" y="598" class="lbl">b.33 ACID BASS · ION · C3</text>
+    <rect x="62" y="612" width="28" height="24" class="box"/><text x="76" y="629" text-anchor="middle">M</text>
+    <rect x="94" y="612" width="28" height="24" class="box"/><text x="108" y="629" text-anchor="middle">S</text>
+    <line x1="134" y1="624" x2="294" y2="624" stroke="#bbb" stroke-width="4"/><circle cx="250" cy="624" r="8" fill="#333"/>
+    <text x="304" y="628" font-size="11">-1 dB</text>
+    <rect x="352" y="612" width="32" height="24" class="box"/><text x="368" y="629" text-anchor="middle">✎</text>
+    <rect x="400" y="564" width="848" height="80" fill="#fff" stroke="#ddd"/>
+    <path d="M410 630 H480 V616 H560 M620 610 H700 V596 H760 M840 620 H920 V606 H1000 V592 H1100" fill="none" stroke="#2e86de" stroke-width="5"/>
+  </g>
+
+  <!-- playhead and selection menu, drawn above the rows -->
+  <line x1="930" y1="114" x2="930" y2="652" stroke="#c0392b" stroke-width="2"/>
+  <path d="M924 108 h12 l-6 8z" fill="#c0392b"/>
+  <g font-size="12">
+    <!-- selection menu -->
+    <rect x="786" y="440" width="190" height="92" rx="6" fill="#fff" stroke="#333"/>
+    <text x="802" y="462">⎘ Duplicate to new layer</text>
+    <text x="802" y="486">♪ Re-quantize to scale</text>
+    <line x1="794" y1="496" x2="968" y2="496" stroke="#ddd"/>
+    <text x="802" y="518" fill="#c0392b">✂ Erase selection</text>
+  </g>
+
+  <!-- BOTTOM: loop strip (same as Play) -->
+  <rect x="16" y="680" width="1248" height="104" class="panel"/>
+  <!-- REC is disabled on this route: there is no pad to play on. Opening Mix while recording stops the recording, the pass becomes an unsaved take. -->
+  <rect x="32" y="696" width="96" height="72" rx="6" fill="#f4f4f4" stroke="#ddd"/>
+  <circle cx="58" cy="732" r="9" fill="#ddd"/><text x="74" y="737" fill="#bbb" font-weight="bold">REC</text>
+  <rect x="136" y="696" width="96" height="72" rx="6" class="box"/>
+  <rect x="160" y="723" width="18" height="18" fill="#333"/><text x="186" y="737">Stop</text>
+  <rect x="240" y="696" width="96" height="72" rx="6" class="box"/>
+  <text x="288" y="728" text-anchor="middle">Erase</text><text x="288" y="746" text-anchor="middle" class="lbl">(HOLD)</text>
+  <text x="356" y="702" fill="#e67e22" font-size="11" font-weight="bold" letter-spacing=".06em">UNSAVED TAKE · LAYER 5 · c.50 · PLAYING BEAT 6 / 8</text>
+  <g transform="translate(356,710)">
+    <rect width="640" height="58" fill="#fff" stroke="#e67e22"/>
+    <rect width="640" height="58" fill="#e67e22" opacity=".06"/>
+    <g stroke="#e4e4e4"><line x1="80" y1="0" x2="80" y2="58"/><line x1="160" y1="0" x2="160" y2="58"/><line x1="240" y1="0" x2="240" y2="58"/><line x1="320" y1="0" x2="320" y2="58" stroke="#ccc"/><line x1="400" y1="0" x2="400" y2="58"/><line x1="480" y1="0" x2="480" y2="58"/><line x1="560" y1="0" x2="560" y2="58"/></g>
+    <g fill="#999" font-size="10"><text x="3" y="11">1</text><text x="83" y="11">2</text><text x="163" y="11">3</text><text x="243" y="11">4</text><text x="323" y="11">5</text><text x="403" y="11">6</text><text x="483" y="11">7</text><text x="563" y="11">8</text></g>
+    <path d="M20 44 H70 V34 H130 M190 30 H250 V40 H300 M350 26 H420 V36 H470" fill="none" stroke="#e67e22" stroke-width="3"/>
+    <line x1="480" y1="0" x2="480" y2="58" stroke="#c0392b" stroke-width="2"/>
+  </g>
+  <rect x="1016" y="696" width="112" height="72" rx="6" class="box"/><text x="1072" y="737" text-anchor="middle">✓ Keep</text>
+  <rect x="1136" y="696" width="112" height="72" rx="6" class="box"/><text x="1192" y="737" text-anchor="middle">✕ Cancel</text>
+</svg>

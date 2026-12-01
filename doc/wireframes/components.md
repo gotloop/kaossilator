@@ -1,6 +1,6 @@
 # UI components: atoms and molecules
 
-The building blocks needed for the wireframes in this folder ([desktop](./desktop.svg), [layers](./layers.svg), [mobile](./mobile.svg)). Organisms and templates will come later.
+The building blocks needed for the wireframes in this folder ([desktop](./desktop.svg), [mix](./mix.svg), [layer edit](./layer-edit.svg), [mobile](./mobile.svg)). Organisms and templates will come later.
 
 ## Dedicated components (not atoms)
 
