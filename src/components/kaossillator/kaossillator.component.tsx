@@ -4,6 +4,7 @@ import { useAtomsDevtools } from "jotai-devtools";
 import "./kaossillator.component.css";
 import { SettingsForm } from "../settings-form/settings-form.component";
 import { TouchPad } from "../touchpad/touchpad.component";
+import { StartOverlay } from "../start-overlay/start-overlay.component";
 
 export const Kaossillator: React.FC = () => {
   useAtomsDevtools("Kaossillator");
@@ -15,6 +16,7 @@ export const Kaossillator: React.FC = () => {
         <SettingsForm />
         <TouchPad />
       </div>
+      <StartOverlay />
     </div>
   );
 };

@@ -1,4 +1,5 @@
-import { atom } from "jotai";
+import { atom, getDefaultStore } from "jotai";
+import type { AudioEngine } from "./audio-engine";
 import { ScaleType, WaveFormType, scalesIntervals } from "./constants";
 import { convertCoordinates } from "./utils";
 import { pitch } from "@tonaljs/tonal";
@@ -12,6 +13,13 @@ export interface Size {
   width: number;
   height: number;
 }
+
+/* audio engine, created lazily from a user gesture (see unlockAudioAtom) */
+export const audioEngineAtom = atom<AudioEngine | null>(null);
+
+/* "locked" until the AudioContext runs; goes back to "locked" if the browser suspends it */
+export type AudioStatus = "locked" | "running";
+export const audioStatusAtom = atom<AudioStatus>("locked");
 
 /* beats per minute, for loop size */
 export const bpmAtom = atom(120);
@@ -69,6 +77,8 @@ export const frequencyAtom = atom((get) => {
 
 // Debug labels for jotai-devtools (replaces the Babel debug-label plugin dropped in Jotai 3).
 if (import.meta.env.DEV) {
+  audioEngineAtom.debugLabel = "audioEngine";
+  audioStatusAtom.debugLabel = "audioStatus";
   bpmAtom.debugLabel = "bpm";
   waveFormAtom.debugLabel = "waveForm";
   tonicAtom.debugLabel = "tonic";
@@ -82,4 +92,11 @@ if (import.meta.env.DEV) {
   scaleValuesAtom.debugLabel = "scaleValues";
   offsetAtom.debugLabel = "offset";
   frequencyAtom.debugLabel = "frequency";
+}
+
+// HMR re-creates the atoms: close the old AudioContext, or its oscillator keeps playing.
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    getDefaultStore().get(audioEngineAtom)?.dispose();
+  });
 }

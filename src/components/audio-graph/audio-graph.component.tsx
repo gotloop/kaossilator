@@ -1,41 +1,71 @@
 import React from "react";
+import { atom, useAtom } from "jotai";
 import { atomEffect } from "jotai-effect";
-import { useAtom } from "jotai";
-import { frequencyAtom, volumeAtom, waveFormAtom } from "../../core/state";
-// construct the audio graph and synchronize it with the UI
+import { createAudioEngine, isAudioSupported } from "../../core/audio-engine";
+import {
+  audioEngineAtom,
+  audioStatusAtom,
+  frequencyAtom,
+  volumeAtom,
+  waveFormAtom,
+} from "../../core/state";
 
-if (typeof AudioContext === "undefined")
-  console.error("audio api not supported");
+// Synchronize the audio graph with the UI. Every effect is a no-op until the
+// engine exists, i.e. until the user unlocked audio with a gesture.
 
-const context = new AudioContext();
-const masterGain = context.createGain();
-masterGain.connect(context.destination);
-masterGain.gain.value = 0.5;
-const oscillator = context.createOscillator();
-oscillator.connect(masterGain);
-oscillator.start();
+/**
+ * Create (or resume) the AudioContext. Must be called synchronously from a
+ * user gesture handler, otherwise the browser keeps it suspended.
+ */
+export const unlockAudioAtom = atom(null, (get, set) => {
+  if (!isAudioSupported()) {
+    console.error("Web Audio API not supported");
+    return;
+  }
+  let engine = get(audioEngineAtom);
+  if (!engine || engine.context.state === "closed") {
+    engine = createAudioEngine();
+    set(audioEngineAtom, engine);
+  }
+  void engine.context.resume();
+});
 
-// effect to synchronize the audio context with the UI
-const volumeEffect = atomEffect((get, set) => {
+const audioStatusEffect = atomEffect((get, set) => {
+  const engine = get(audioEngineAtom);
+  if (!engine) return;
+  const { context } = engine;
+  const sync = () =>
+    set(audioStatusAtom, context.state === "running" ? "running" : "locked");
+  sync();
+  context.addEventListener("statechange", sync);
+  return () => context.removeEventListener("statechange", sync);
+});
+
+const volumeEffect = atomEffect((get) => {
+  const engine = get(audioEngineAtom);
+  if (!engine) return;
   const volume = get(volumeAtom);
   if (isNaN(volume)) return;
-  console.log("volume", volume);
-  masterGain.gain.value = volume;
+  engine.voiceGain.gain.value = volume;
 });
 
-const frequencyEffect = atomEffect((get, set) => {
+const frequencyEffect = atomEffect((get) => {
+  const engine = get(audioEngineAtom);
+  if (!engine) return;
   const frequency = get(frequencyAtom);
   if (isNaN(frequency)) return;
-  console.log("frequency", frequency);
-  oscillator.frequency.value = frequency;
+  engine.oscillator.frequency.value = frequency;
 });
 
-const waveFormEffect = atomEffect((get, set) => {
-  const waveForm = get(waveFormAtom);
-  oscillator.type = waveForm;
+const waveFormEffect = atomEffect((get) => {
+  const engine = get(audioEngineAtom);
+  if (!engine) return;
+  engine.oscillator.type = get(waveFormAtom);
 });
 
 if (import.meta.env.DEV) {
+  unlockAudioAtom.debugLabel = "unlockAudio";
+  audioStatusEffect.debugLabel = "audioStatusEffect";
   volumeEffect.debugLabel = "volumeEffect";
   frequencyEffect.debugLabel = "frequencyEffect";
   waveFormEffect.debugLabel = "waveFormEffect";
@@ -43,6 +73,7 @@ if (import.meta.env.DEV) {
 
 // audio graph component
 export const AudioGraph: React.FC<React.PropsWithChildren> = ({ children }) => {
+  useAtom(audioStatusEffect);
   useAtom(volumeEffect);
   useAtom(frequencyEffect);
   useAtom(waveFormEffect);

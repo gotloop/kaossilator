@@ -1,0 +1,19 @@
+.start-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: var(--k-margin);
+  background: rgb(0 0 0 / 60%);
+  color: white;
+  font-family: inherit;
+  font-size: var(--k-font-size-button);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.start-overlay:hover,
+.start-overlay:focus-visible {
+  background: rgb(0 0 0 / 50%);
+}
