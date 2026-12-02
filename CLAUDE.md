@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A browser recreation of the **Korg Kaossilator**: a touchpad synth where the X axis sets pitch and the Y axis sets a second parameter (currently volume). Pitch gets snapped ("approximated") to the selected tonic + scale + octave, like the real device's key/scale setting. Deployed to GitHub Pages at https://gotloop.github.io/kaossilator/.
 
-**The app is not working right now.** The branch is mid-refactor (kebab-case components, new audio-graph context) and dependencies were just upgraded. Don't assume existing behaviour is correct. Check it in a real browser with the Chrome DevTools MCP tools (`mcp__chrome-devtools__*`): run the dev server, open the page, click/drag on the touchpad canvas, then read the console messages and screenshots. jsdom tests can't exercise Web Audio or canvas.
+Check audio and touch changes in a real browser with the Chrome DevTools MCP tools (`mcp__chrome-devtools__*`): jsdom tests can't exercise Web Audio or canvas. Run the dev server, open the page, click the "Tap to play" overlay with the `click` tool (a real gesture, needed to unlock audio; a script-dispatched click won't do), drag on the touchpad, then read the console messages and screenshots. To check the sound itself, reload with an `initScript` that wraps `window.OscillatorNode` (read `frequency.value`) or patches `AudioNode.prototype.connect` to tap an `AnalyserNode` on anything connected to the destination (read the output level).
 
 `TouchPad` reads atoms with `store.get()` inside its `requestAnimationFrame` loop and pointer handlers, so dragging doesn't re-render React. Keep it that way: nothing in its render body should set state or touch `canvasRef.current`. Synthetic `PointerEvent`s dispatched from `evaluate_script` work for testing, but they don't get real pointer capture.
 
@@ -36,13 +36,16 @@ Version pins that are deliberate, not oversights:
 
 ## Architecture
 
-The stack is React 19 + Jotai 3 for state, plus the raw Web Audio API. `tone`, `@tonaljs/tonal`, `three` and `@react-three/fiber` are dependencies, but they're unused or barely used so far.
+The stack is React 19 + Jotai 3 for state, plus the raw Web Audio API. `tone`, `@tonaljs/tonal`, `three` and `@react-three/fiber` are dependencies, but they're unused so far.
 
 Data flows one way: **UI → Jotai atoms → audio graph**.
 
-- `src/core/state.ts`: all app state as Jotai atoms. Primitive atoms hold user settings (`waveFormAtom`, `octaveAtom`, `tonicAtom`, `scaleAtom`, `bpmAtom`) and touch input (`touchPositionAtom`, `touchpadSizeAtom`, `isPlayingAtom`). Derived atoms turn those into sound parameters: `pitchAtom`/`volumeAtom` come from position and size through `convertCoordinates` (`src/core/utils.ts`), then `scaleValuesAtom` → `offsetAtom` → `frequencyAtom`. The scale quantization logic belongs in this derived chain.
-- `src/core/constants.ts`: music data. It holds the C-octave base frequencies (`octaves`), note → semitone map (`notesValues`), scale interval tables (`scalesIntervals`: diatonic modes plus `none`/`chromatic`) and the wave-form icons.
-- `src/components/audio-graph/audio-graph.component.tsx`: creates a single `AudioContext` → oscillator → master gain **at module load**. It syncs those nodes to atoms through `jotai-effect` `atomEffect`s, which are activated by `useAtom(effect)` inside the `<AudioGraph>` wrapper rendered in `src/index.tsx`. Any new audio parameter should be wired up the same way.
+- `src/core/state.ts`: all app state as Jotai atoms. Primitive atoms hold user settings (`waveFormAtom`, `octaveAtom`, `tonicAtom`, `scaleAtom`, `bpmAtom`) and touch input (`touchPositionAtom`, `touchpadSizeAtom`, `isPlayingAtom`). `audioEngineAtom`/`audioStatusAtom` hold the audio engine and whether it's unlocked. Derived atoms turn input into sound parameters: `pitchAtom` (X, 0..1) and `volumeAtom` (Y, 0 at the bottom to 1 at the top) come from position and size through `convertCoordinates` (`src/core/utils.ts`), then `scaleValuesAtom` + `tonicAtom` + `octaveAtom` → `noteAtom` (MIDI number, fractional with scale `none`) → `frequencyAtom`.
+- `src/core/music.ts`: pure pitch maths, unit-tested in `music.spec.ts`. `tonicToMidi` (C4 = 60), `midiToFrequency` (A4 = 440 Hz), and `quantize`, which splits the pad into equal-width zones, one per scale note over `PAD_OCTAVES` (2) octaves plus the top root. `OCTAVES` (2–5) is the octave selector's range.
+- `src/core/constants.ts`: music data. It holds the note → semitone map (`notesValues`), scale interval tables (`scalesIntervals`: diatonic modes plus `chromatic`, and `none` = `[]` for no quantization) and the wave-form icons.
+- `src/core/audio-engine.ts`: `createAudioEngine()` builds oscillator → `voiceGain` (touch gate × volume) → `masterGain` (fixed 0.5) → destination. `glideTo`/`jumpTo` change `AudioParam`s without clicks; use them rather than assigning `.value`.
+- `src/components/audio-graph/audio-graph.component.tsx`: `unlockAudioAtom` creates (or resumes) the engine. It must run synchronously inside a user gesture because of browser autoplay policy, so never create the `AudioContext` at module load. `atomEffect`s (`jotai-effect`) sync the engine to atoms. They're activated by `useAtom(effect)` inside the `<AudioGraph>` wrapper rendered in `src/index.tsx`, and each one is a no-op until the engine exists. Any new audio parameter should be wired up the same way.
+- `src/components/start-overlay/`: the "Tap to play" button covering the device while `audioStatusAtom` is `"locked"`, including after the browser suspends audio (e.g. iOS).
 - `src/components/touchpad/`: the canvas input surface. It writes position, size and playing state into atoms. `draw.utils.ts` holds the canvas drawing (crosshair, ripple circles kept in module-level state).
 - `src/components/settings-form/`, `wave-buttons/`, `src/ui/selector/`: form controls bound straight to atoms.
 - `old/`: the original CodePen implementation (`old/index.ts`), kept as a reference for the intended pitch/scale/octave behaviour. It isn't part of the build.
@@ -50,12 +53,3 @@ Data flows one way: **UI → Jotai atoms → audio graph**.
 Jotai 3 dropped its Babel plugins, so atoms have no automatic debug labels in `jotai-devtools`. Labels are set by hand in a `DEV`-only block at the bottom of `state.ts` (and in `audio-graph.component.tsx` for effects); add one for every new atom.
 
 Conventions: each component lives in its own kebab-case folder as `name.component.tsx` + `name.component.css`, with specs alongside as `*.spec.ts(x)`. `tsconfig.json` defines the path alias `@gotloop/kaossillator/*` → `src/*`.
-
-## Known breakage (as of this snapshot)
-
-Check these first when debugging:
-
-- `frequencyAtom` ignores the scale, tonic and `octaves` table (`octave * 440 + pitch`). Quantization isn't implemented yet.
-- `volumeAtom` maps the top of the pad to silence (`(y / h) * 2`), and `isPlayingAtom` doesn't gate the audio output.
-- The `AudioContext` is created before any user gesture, so browser autoplay policy will leave it suspended until `resume()` is called.
-- `state.spec.ts` calls `useAtomValue` outside a component.
