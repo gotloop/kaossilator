@@ -58,10 +58,12 @@ export const TouchPad: React.FC = () => {
 
   const updatePosition = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = e.currentTarget;
-    const { left, top } = canvas.getBoundingClientRect();
+    // Clamp to the CSS size (same as touchpadSizeAtom), not canvas.width,
+    // which is rounded down to whole pixels and would never reach the edge.
+    const { left, top, width, height } = canvas.getBoundingClientRect();
     setTouchPosition({
-      x: clamp(e.clientX - left, canvas.width),
-      y: clamp(e.clientY - top, canvas.height),
+      x: clamp(e.clientX - left, width),
+      y: clamp(e.clientY - top, height),
     });
   };
 

@@ -1,8 +1,13 @@
 import { atom, getDefaultStore } from "jotai";
 import type { AudioEngine } from "./audio-engine";
-import { ScaleType, WaveFormType, scalesIntervals } from "./constants";
+import {
+  NoteType,
+  ScaleType,
+  WaveFormType,
+  scalesIntervals,
+} from "./constants";
+import { midiToFrequency, quantize, tonicToMidi } from "./music";
 import { convertCoordinates } from "./utils";
-import { pitch } from "@tonaljs/tonal";
 
 export interface Position {
   x: number;
@@ -27,8 +32,8 @@ export const bpmAtom = atom(120);
 /* wave form type */
 export const waveFormAtom = atom<WaveFormType>("sine");
 
-/* scales */
-export const tonicAtom = atom("C");
+/* key: root note of the pad's left edge */
+export const tonicAtom = atom<NoteType>("C");
 
 /* is playing: true when touchpad is touched */
 export const isPlayingAtom = atom(false);
@@ -43,37 +48,28 @@ export const volumeAtom = atom((get) => {
   const { volume } = convertCoordinates(x, y, width, height);
   return volume;
 });
+/* horizontal touch position, 0 (left) to 1 (right) */
 export const pitchAtom = atom((get) => {
   const { width, height } = get(touchpadSizeAtom);
-  if (width === 0 || height === 0) return 0;
   const { x, y } = get(touchPositionAtom);
-  const { pitch } = convertCoordinates(x, y, width, height);
-  console.log("pitch", pitch);
-  return pitch + 1 / 2;
+  return convertCoordinates(x, y, width, height).pitch;
 });
 
-export const octaveAtom = atom(2);
+/* octave of the tonic, see OCTAVES; defaults to C4 like the device */
+export const octaveAtom = atom(4);
 
 export const scaleAtom = atom<ScaleType>("ionian");
 
-export const scaleValuesAtom = atom((get) => {
-  const currentScale = get(scaleAtom);
-  return scalesIntervals[currentScale];
+/* intervals of the selected scale, empty for "none" (no quantization) */
+export const scaleValuesAtom = atom((get) => scalesIntervals[get(scaleAtom)]);
+
+/* note being played, as a MIDI number (fractional when not quantized) */
+export const noteAtom = atom((get) => {
+  const root = tonicToMidi(get(tonicAtom), get(octaveAtom));
+  return root + quantize(get(pitchAtom), get(scaleValuesAtom));
 });
 
-export const offsetAtom = atom((get) => {
-  const pitch = get(pitchAtom);
-  const scaleValues = get(scaleValuesAtom);
-  return Math.floor(pitch * scaleValues.length + 1);
-});
-
-export const frequencyAtom = atom((get) => {
-  const octave = get(octaveAtom); 
-  const pitch = get(pitchAtom);
-  const frequency = octave* 440 + pitch ;
-  console.log("frequency", frequency)
-  return frequency;
-});
+export const frequencyAtom = atom((get) => midiToFrequency(get(noteAtom)));
 
 // Debug labels for jotai-devtools (replaces the Babel debug-label plugin dropped in Jotai 3).
 if (import.meta.env.DEV) {
@@ -90,7 +86,7 @@ if (import.meta.env.DEV) {
   octaveAtom.debugLabel = "octave";
   scaleAtom.debugLabel = "scale";
   scaleValuesAtom.debugLabel = "scaleValues";
-  offsetAtom.debugLabel = "offset";
+  noteAtom.debugLabel = "note";
   frequencyAtom.debugLabel = "frequency";
 }
 

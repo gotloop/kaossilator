@@ -8,7 +8,14 @@ import {
   tonicAtom,
   waveFormAtom,
 } from "../../core/state";
-import { ScaleType, WaveFormType, notes, scales } from "../../core/constants";
+import {
+  NoteType,
+  ScaleType,
+  WaveFormType,
+  notes,
+  scales,
+} from "../../core/constants";
+import { OCTAVES } from "../../core/music";
 import { Selector } from "../../ui/selector/selector.component";
 import { WaveButtons } from "../wave-buttons/wave-buttons.component";
 
@@ -34,7 +41,7 @@ export const SettingsForm: React.FC = () => {
           id="octave"
           name="Octave"
           value={String(octave)}
-          options={[0, 1, 2, 3, 4, 5, 6].map((octave) => ({
+          options={OCTAVES.map((octave) => ({
             label: octave.toString(),
             value: octave.toString(),
           }))}
@@ -44,8 +51,8 @@ export const SettingsForm: React.FC = () => {
           id="tonic"
           name="Tonic"
           value={tonic}
-          options={notes.map((scale) => ({ label: scale, value: scale }))}
-          change={(e) => setTonic(e.target.value)}
+          options={notes.map((note) => ({ label: note, value: note }))}
+          change={(e) => setTonic(e.target.value as NoteType)}
         ></Selector>
         <Selector
           id="scale"
