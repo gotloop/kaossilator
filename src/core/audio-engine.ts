@@ -13,6 +13,36 @@ export interface AudioEngine {
 export const isAudioSupported = () => typeof AudioContext !== "undefined";
 
 /**
+ * Move an AudioParam smoothly towards `target` (exponential approach, ~99% of
+ * the way after 5 × timeConstant seconds), starting from wherever it is now.
+ * Avoids the clicks of setting `.value` directly. Anchoring the current value
+ * first keeps pending ramps from piling up, and works without
+ * cancelAndHoldAtTime (unsupported in Firefox).
+ */
+export function glideTo(
+  param: AudioParam,
+  target: number,
+  context: BaseAudioContext,
+  timeConstant: number,
+) {
+  const now = context.currentTime;
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(param.value, now);
+  param.setTargetAtTime(target, now, timeConstant);
+}
+
+/** Jump an AudioParam to `value` right now, dropping pending ramps. */
+export function jumpTo(
+  param: AudioParam,
+  value: number,
+  context: BaseAudioContext,
+) {
+  const now = context.currentTime;
+  param.cancelScheduledValues(now);
+  param.setValueAtTime(value, now);
+}
+
+/**
  * Build the audio graph: oscillator → voiceGain → masterGain → destination.
  *
  * Call it from a user gesture (click/tap handler): browsers keep an

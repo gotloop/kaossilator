@@ -1,17 +1,28 @@
 import React from "react";
 import { atom, useAtom } from "jotai";
 import { atomEffect } from "jotai-effect";
-import { createAudioEngine, isAudioSupported } from "../../core/audio-engine";
+import {
+  createAudioEngine,
+  glideTo,
+  isAudioSupported,
+  jumpTo,
+} from "../../core/audio-engine";
 import {
   audioEngineAtom,
   audioStatusAtom,
   frequencyAtom,
+  isPlayingAtom,
   volumeAtom,
   waveFormAtom,
 } from "../../core/state";
 
 // Synchronize the audio graph with the UI. Every effect is a no-op until the
 // engine exists, i.e. until the user unlocked audio with a gesture.
+
+/* smoothing time constants, in seconds (≈ 5× this to settle) */
+const ATTACK = 0.005; // note on, and volume changes while touching
+const RELEASE = 0.02; // note off
+const GLIDE = 0.005; // pitch changes while touching
 
 /**
  * Create (or resume) the AudioContext. Must be called synchronously from a
@@ -41,12 +52,19 @@ const audioStatusEffect = atomEffect((get, set) => {
   return () => context.removeEventListener("statechange", sync);
 });
 
-const volumeEffect = atomEffect((get) => {
+/* voice level = touch gate × Y-axis volume */
+const gainEffect = atomEffect((get) => {
   const engine = get(audioEngineAtom);
   if (!engine) return;
+  const isPlaying = get(isPlayingAtom);
   const volume = get(volumeAtom);
-  if (isNaN(volume)) return;
-  engine.voiceGain.gain.value = volume;
+  const target = isPlaying && !isNaN(volume) ? volume : 0;
+  glideTo(
+    engine.voiceGain.gain,
+    target,
+    engine.context,
+    isPlaying ? ATTACK : RELEASE,
+  );
 });
 
 const frequencyEffect = atomEffect((get) => {
@@ -54,7 +72,14 @@ const frequencyEffect = atomEffect((get) => {
   if (!engine) return;
   const frequency = get(frequencyAtom);
   if (isNaN(frequency)) return;
-  engine.oscillator.frequency.value = frequency;
+  const { frequency: param } = engine.oscillator;
+  // peek: the gate opening must not re-trigger this effect. While silent,
+  // jump straight to the new note so it doesn't slide in from the last one.
+  if (get.peek(isPlayingAtom)) {
+    glideTo(param, frequency, engine.context, GLIDE);
+  } else {
+    jumpTo(param, frequency, engine.context);
+  }
 });
 
 const waveFormEffect = atomEffect((get) => {
@@ -66,7 +91,7 @@ const waveFormEffect = atomEffect((get) => {
 if (import.meta.env.DEV) {
   unlockAudioAtom.debugLabel = "unlockAudio";
   audioStatusEffect.debugLabel = "audioStatusEffect";
-  volumeEffect.debugLabel = "volumeEffect";
+  gainEffect.debugLabel = "gainEffect";
   frequencyEffect.debugLabel = "frequencyEffect";
   waveFormEffect.debugLabel = "waveFormEffect";
 }
@@ -74,7 +99,7 @@ if (import.meta.env.DEV) {
 // audio graph component
 export const AudioGraph: React.FC<React.PropsWithChildren> = ({ children }) => {
   useAtom(audioStatusEffect);
-  useAtom(volumeEffect);
+  useAtom(gainEffect);
   useAtom(frequencyEffect);
   useAtom(waveFormEffect);
   return children;
